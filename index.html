@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo Item Card</title>
-    <meta name="description" content="A clean, modern todo item card component testing responsive design and semantic HTML.">
-    <!-- Load Inter font for modern aesthetics -->
+    <title>Todo Item Card — Stage 1</title>
+    <meta name="description" content="An enhanced, accessible, and testable Todo Item Card with edit mode, status transitions, priority indicators, expand/collapse, and overdue tracking.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -26,68 +25,134 @@
         </div>
 
         <div id="tasks-list">
-            <!-- Root Card Container: using article as a self-contained semantic item -->
-        <article class="todo-card" data-testid="test-todo-card">
-            
-            <header class="card-header">
-                <div class="header-main">
-                    <!-- Checkbox for completion -->
-                    <div class="checkbox-wrapper">
-                        <input type="checkbox" id="todo-complete" data-testid="test-todo-complete-toggle" aria-label="Mark task as complete">
-                        <label for="todo-complete" class="checkbox-custom" aria-hidden="true"></label>
+            <!-- Root Card Container -->
+            <article class="todo-card priority-high-card" data-testid="test-todo-card" data-priority="High" data-status="Pending" data-due="2026-04-16T18:00:00">
+
+                <!-- Priority Indicator (left border accent + dot) -->
+                <div class="priority-indicator" data-testid="test-todo-priority-indicator" aria-label="Priority: High"></div>
+
+                <!-- ── VIEW MODE ──────────────────────────────────────────── -->
+                <div class="card-view-mode">
+                    <header class="card-header">
+                        <div class="header-main">
+                            <!-- Checkbox for completion -->
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="todo-complete" data-testid="test-todo-complete-toggle" aria-label="Mark task as complete">
+                                <label for="todo-complete" class="checkbox-custom" aria-hidden="true"></label>
+                            </div>
+
+                            <!-- Task Title -->
+                            <h2 class="todo-title" data-testid="test-todo-title">Complete Project Documentation</h2>
+                        </div>
+
+                        <!-- Badges -->
+                        <div class="card-badges">
+                            <span class="badge priority-high" data-testid="test-todo-priority" aria-label="Priority: High">🔥 High</span>
+                            <span class="badge status-pending" data-testid="test-todo-status" aria-label="Status: Pending">Pending</span>
+                        </div>
+                    </header>
+
+                    <div class="card-body">
+                        <!-- Status Control -->
+                        <div class="status-control-wrapper">
+                            <label for="status-control-main" class="status-label">Status</label>
+                            <select id="status-control-main" class="status-select" data-testid="test-todo-status-control" aria-label="Change task status">
+                                <option value="Pending" selected>Pending</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Done">Done</option>
+                            </select>
+                        </div>
+
+                        <!-- Task Description with Expand/Collapse -->
+                        <div class="description-wrapper">
+                            <div class="todo-description-collapsible" data-testid="test-todo-collapsible-section" id="collapsible-main">
+                                <p class="todo-description" data-testid="test-todo-description">
+                                    Review and finalize the API specifications, update the user guides, and ensure all inline code comments are accurate for the upcoming v2.0 release. This involves coordinating with multiple team members across different time zones to gather feedback, resolving conflicting requirements, and ensuring backward compatibility with existing integrations.
+                                </p>
+                            </div>
+                            <button class="btn-expand-toggle" data-testid="test-todo-expand-toggle" aria-controls="collapsible-main" aria-expanded="false">
+                                <span class="expand-label">Show more</span>
+                                <svg class="icon expand-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="card-meta">
+                            <div class="meta-item">
+                                <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                <time datetime="2026-04-16T18:00:00" data-testid="test-todo-due-date">Due Apr 16, 2026</time>
+                            </div>
+                            <div class="meta-item time-remaining">
+                                <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                <span aria-live="polite" data-testid="test-todo-time-remaining">Calculating...</span>
+                            </div>
+                            <!-- Overdue Indicator (hidden when not overdue) -->
+                            <div class="overdue-indicator hidden" data-testid="test-todo-overdue-indicator" role="status" aria-live="polite">
+                                <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                Overdue
+                            </div>
+                        </div>
+
+                        <!-- Tags / Categories -->
+                        <ul class="tags-list" role="list" data-testid="test-todo-tags">
+                            <li class="tag tag-work" data-testid="test-todo-tag-work">Work</li>
+                            <li class="tag tag-urgent" data-testid="test-todo-tag-urgent">Urgent</li>
+                            <li class="tag">Design</li>
+                        </ul>
                     </div>
-                    
-                    <!-- Task Title -->
-                    <h2 class="todo-title" data-testid="test-todo-title">Complete Project Documentation</h2>
+
+                    <!-- Card Actions -->
+                    <footer class="card-footer">
+                        <button class="btn btn-secondary" data-testid="test-todo-edit-button" aria-label="Edit task">
+                            <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                            Edit
+                        </button>
+                        <button class="btn btn-danger" data-testid="test-todo-delete-button" aria-label="Delete task">
+                            <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            Delete
+                        </button>
+                    </footer>
                 </div>
 
-                <!-- Badges -->
-                <div class="card-badges">
-                    <span class="badge priority-high" data-testid="test-todo-priority" aria-label="Priority High">🔥 High</span>
-                    <span class="badge status-pending" data-testid="test-todo-status" aria-label="Status Pending">Pending</span>
-                </div>
-            </header>
-
-            <div class="card-body">
-                <!-- Task Description -->
-                <p class="todo-description" data-testid="test-todo-description">
-                    Review and finalize the API specifications, update the user guides, and ensure all inline code comments are accurate for the upcoming v2.0 release.
-                </p>
-
-                <div class="card-meta">
-                    <div class="meta-item">
-                        <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                        <!-- Formatted due date -->
-                        <time datetime="2026-04-12T18:00:00" data-testid="test-todo-due-date">Due Apr 12, 2026</time>
+                <!-- ── EDIT MODE ───────────────────────────────────────────── -->
+                <form class="card-edit-mode hidden" data-testid="test-todo-edit-form" novalidate aria-label="Edit task form">
+                    <div class="edit-field">
+                        <label for="edit-title-main">Title</label>
+                        <input type="text" id="edit-title-main" data-testid="test-todo-edit-title-input" placeholder="Task title" required autocomplete="off">
                     </div>
-                    <div class="meta-item time-remaining">
-                        <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        <!-- Accessibility: polite live region for time updates -->
-                        <span aria-live="polite" data-testid="test-todo-time-remaining">Calculating...</span>
+
+                    <div class="edit-field">
+                        <label for="edit-desc-main">Description</label>
+                        <textarea id="edit-desc-main" data-testid="test-todo-edit-description-input" placeholder="Task description" rows="4"></textarea>
                     </div>
-                </div>
 
-                <!-- Tags / Categories -->
-                <ul class="tags-list" role="list" data-testid="test-todo-tags">
-                    <li class="tag tag-work" data-testid="test-todo-tag-work">Work</li>
-                    <li class="tag tag-urgent" data-testid="test-todo-tag-urgent">Urgent</li>
-                    <li class="tag">Design</li>
-                </ul>
-            </div>
+                    <div class="edit-row">
+                        <div class="edit-field">
+                            <label for="edit-priority-main">Priority</label>
+                            <select id="edit-priority-main" data-testid="test-todo-edit-priority-select">
+                                <option value="Low">🟢 Low</option>
+                                <option value="Medium">🟡 Medium</option>
+                                <option value="High" selected>🔥 High</option>
+                            </select>
+                        </div>
 
-            <!-- Card Actions -->
-            <footer class="card-footer">
-                <button class="btn btn-secondary" data-testid="test-todo-edit-button">
-                    <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                    Edit
-                </button>
-                <button class="btn btn-danger" data-testid="test-todo-delete-button">
-                     <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
-                    Delete
-                </button>
-            </footer>
+                        <div class="edit-field">
+                            <label for="edit-due-date-main">Due Date</label>
+                            <input type="datetime-local" id="edit-due-date-main" data-testid="test-todo-edit-due-date-input">
+                        </div>
+                    </div>
 
-        </article>
+                    <div class="edit-actions">
+                        <button type="submit" class="btn btn-primary" data-testid="test-todo-save-button">
+                            <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Save
+                        </button>
+                        <button type="button" class="btn btn-ghost" data-testid="test-todo-cancel-button">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+
+            </article>
         </div>
     </main>
 
